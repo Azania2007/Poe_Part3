@@ -1,0 +1,59 @@
+<html>
+<head>
+<title>MessageChat.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #7a7e85;}
+.s1 { color: #bcbec4;}
+.s2 { color: #cf8e6d;}
+.s3 { color: #bcbec4;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+MessageChat.java</font>
+</center></td></tr></table>
+<pre><span class="s0">// messageChat functionality is handled in QuickChat.java</span>
+<span class="s2">public class </span><span class="s1">MessageChat </span><span class="s3">{</span>
+    <span class="s2">public class </span><span class="s1">Message </span><span class="s3">{</span>
+        <span class="s2">private </span><span class="s1">String messageID</span><span class="s3">;</span>
+        <span class="s2">private </span><span class="s1">String recipient</span><span class="s3">;</span>
+        <span class="s2">private </span><span class="s1">String message</span><span class="s3">;</span>
+        <span class="s2">private </span><span class="s1">String hash</span><span class="s3">;</span>
+
+        <span class="s2">public </span><span class="s1">Message</span><span class="s3">(</span><span class="s1">String messageID</span><span class="s3">, </span><span class="s1">String recipient</span><span class="s3">, </span><span class="s1">String message</span><span class="s3">, </span><span class="s1">String hash</span><span class="s3">) {</span>
+            <span class="s2">this</span><span class="s3">.</span><span class="s1">messageID </span><span class="s3">= </span><span class="s1">messageID</span><span class="s3">;</span>
+            <span class="s2">this</span><span class="s3">.</span><span class="s1">recipient </span><span class="s3">= </span><span class="s1">recipient</span><span class="s3">;</span>
+            <span class="s2">this</span><span class="s3">.</span><span class="s1">message </span><span class="s3">= </span><span class="s1">message</span><span class="s3">;</span>
+            <span class="s2">this</span><span class="s3">.</span><span class="s1">hash </span><span class="s3">= </span><span class="s1">hash</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s2">public </span><span class="s1">String getMessageID</span><span class="s3">() {</span>
+            <span class="s2">return </span><span class="s1">messageID</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s2">public </span><span class="s1">String getRecipient</span><span class="s3">() {</span>
+            <span class="s2">return </span><span class="s1">recipient</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s2">public </span><span class="s1">String getMessage</span><span class="s3">() {</span>
+            <span class="s2">return </span><span class="s1">message</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s2">public </span><span class="s1">String getHash</span><span class="s3">() {</span>
+            <span class="s2">return </span><span class="s1">hash</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s1">@Override</span>
+        <span class="s2">public </span><span class="s1">String toString</span><span class="s3">() {</span>
+            <span class="s2">return </span><span class="s4">&quot;Hash: &quot; </span><span class="s3">+ </span><span class="s1">hash </span><span class="s3">+</span>
+                    <span class="s4">&quot;</span><span class="s2">\n</span><span class="s4">Recipient: &quot; </span><span class="s3">+ </span><span class="s1">recipient </span><span class="s3">+</span>
+                    <span class="s4">&quot;</span><span class="s2">\n</span><span class="s4">Message: &quot; </span><span class="s3">+ </span><span class="s1">message</span><span class="s3">;</span>
+        <span class="s3">}</span>
+    <span class="s3">}</span>
+<span class="s3">}</span></pre>
+</body>
+</html>

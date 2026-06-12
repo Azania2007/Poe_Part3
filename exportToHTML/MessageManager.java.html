@@ -1,0 +1,137 @@
+<html>
+<head>
+<title>MessageManager.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #7a7e85;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+MessageManager.java</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">ArrayList</span><span class="s2">;</span>
+<span class="s0">public class </span><span class="s1">MessageManager </span><span class="s2">{</span>
+
+
+
+        <span class="s0">public static </span><span class="s1">ArrayList</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">&gt; </span><span class="s1">sentMessages </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s0">public static </span><span class="s1">ArrayList</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">&gt; </span><span class="s1">disregardedMessages </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s0">public static </span><span class="s1">ArrayList</span><span class="s2">&lt;</span><span class="s1">Message</span><span class="s2">&gt; </span><span class="s1">storedMessages </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s0">public static </span><span class="s1">ArrayList</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">&gt; </span><span class="s1">messageHashes </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s0">public static </span><span class="s1">ArrayList</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">&gt; </span><span class="s1">messageIDs </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+
+
+
+        <span class="s0">public static void </span><span class="s1">initializeData</span><span class="s2">() {</span>
+
+            <span class="s1">Message m1 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Message</span><span class="s2">(</span><span class="s3">&quot;+27838884567&quot;</span><span class="s2">,</span>
+                    <span class="s3">&quot;It is dinner time!&quot;</span><span class="s2">);</span>
+
+            <span class="s1">Message m2 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Message</span><span class="s2">(</span>
+                    <span class="s3">&quot;+27838884567&quot;</span><span class="s2">,</span>
+                    <span class="s3">&quot;Did you get the cake?&quot;</span><span class="s2">);</span>
+
+            <span class="s1">Message m3 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Message</span><span class="s2">(</span>
+                    <span class="s3">&quot;+27835551234&quot;</span><span class="s2">,</span>
+                    <span class="s3">&quot;Where are you? You are late! I have asked you to be on time.&quot;</span><span class="s2">);</span>
+
+            <span class="s1">storedMessages</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">m1</span><span class="s2">);</span>
+            <span class="s1">storedMessages</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">m2</span><span class="s2">);</span>
+            <span class="s1">storedMessages</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">m3</span><span class="s2">);</span>
+
+            <span class="s1">sentMessages</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s3">&quot;Did you get the cake?&quot;</span><span class="s2">);</span>
+            <span class="s1">sentMessages</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s3">&quot;It is dinner time!&quot;</span><span class="s2">);</span>
+
+            <span class="s1">messageHashes</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s3">&quot;HASH001&quot;</span><span class="s2">);</span>
+            <span class="s1">messageHashes</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s3">&quot;HASH002&quot;</span><span class="s2">);</span>
+            <span class="s1">messageHashes</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s3">&quot;HASH003&quot;</span><span class="s2">);</span>
+
+            <span class="s1">messageIDs</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s3">&quot;0838884567&quot;</span><span class="s2">);</span>
+            <span class="s1">messageIDs</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s3">&quot;0838884568&quot;</span><span class="s2">);</span>
+            <span class="s1">messageIDs</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s3">&quot;0838884569&quot;</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s4">// a)</span>
+        <span class="s0">public static void </span><span class="s1">displaySendersRecipients</span><span class="s2">() {</span>
+            <span class="s0">for </span><span class="s2">(</span><span class="s1">Message msg </span><span class="s2">: </span><span class="s1">storedMessages</span><span class="s2">) {</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Recipient: &quot; </span><span class="s2">+ </span><span class="s1">msg</span><span class="s2">.</span><span class="s1">getRecipientNumber</span><span class="s2">());</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+
+        <span class="s4">// b)</span>
+        <span class="s0">public static </span><span class="s1">String displayLongestMessage</span><span class="s2">() {</span>
+
+            <span class="s1">String longest </span><span class="s2">= </span><span class="s3">&quot;&quot;</span><span class="s2">;</span>
+
+            <span class="s0">for </span><span class="s2">(</span><span class="s1">Message msg </span><span class="s2">: </span><span class="s1">storedMessages</span><span class="s2">) {</span>
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">msg</span><span class="s2">.</span><span class="s1">getMessageText</span><span class="s2">().</span><span class="s1">length</span><span class="s2">() &gt; </span><span class="s1">longest</span><span class="s2">.</span><span class="s1">length</span><span class="s2">()) {</span>
+                    <span class="s1">longest </span><span class="s2">= </span><span class="s1">msg</span><span class="s2">.</span><span class="s1">getMessageHash</span><span class="s2">();</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+
+            <span class="s0">return </span><span class="s1">longest</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s4">// c)</span>
+        <span class="s0">public static </span><span class="s1">String searchByMessageID</span><span class="s2">(</span><span class="s1">String id</span><span class="s2">) {</span>
+
+            <span class="s0">for </span><span class="s2">(</span><span class="s1">Message msg </span><span class="s2">: </span><span class="s1">storedMessages</span><span class="s2">) {</span>
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">msg</span><span class="s2">.</span><span class="s1">getMessageID</span><span class="s2">().</span><span class="s1">equals</span><span class="s2">(</span><span class="s1">id</span><span class="s2">)) {</span>
+                    <span class="s0">return </span><span class="s1">msg</span><span class="s2">.</span><span class="s1">getMessageID</span><span class="s2">();</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+
+            <span class="s0">return </span><span class="s3">&quot;Message not found&quot;</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s4">// d)</span>
+        <span class="s0">public static </span><span class="s1">ArrayList</span><span class="s2">&lt;</span><span class="s1">Message</span><span class="s2">&gt; </span><span class="s1">searchByRecipient</span><span class="s2">(</span><span class="s1">String recipient</span><span class="s2">) {</span>
+
+            <span class="s1">ArrayList</span><span class="s2">&lt;</span><span class="s1">Message</span><span class="s2">&gt; </span><span class="s1">results </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+
+            <span class="s0">for </span><span class="s2">(</span><span class="s1">Message msg </span><span class="s2">: </span><span class="s1">storedMessages</span><span class="s2">) {</span>
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">msg</span><span class="s2">.</span><span class="s1">getRecipientNumber</span><span class="s2">().</span><span class="s1">equals</span><span class="s2">(</span><span class="s1">recipient</span><span class="s2">)) {</span>
+                    <span class="s1">results</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">msg</span><span class="s2">);</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+
+            <span class="s0">return </span><span class="s1">results</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s4">// e)</span>
+        <span class="s0">public static </span><span class="s1">String deleteByHash</span><span class="s2">(</span><span class="s1">String hash</span><span class="s2">) {</span>
+
+            <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s5">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">storedMessages</span><span class="s2">.</span><span class="s1">size</span><span class="s2">(); </span><span class="s1">i</span><span class="s2">++) {</span>
+
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">storedMessages</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s1">i</span><span class="s2">).</span><span class="s1">getMessageHash</span><span class="s2">().</span><span class="s1">equals</span><span class="s2">(</span><span class="s1">hash</span><span class="s2">)) {</span>
+                    <span class="s1">storedMessages</span><span class="s2">.</span><span class="s1">remove</span><span class="s2">(</span><span class="s1">i</span><span class="s2">);</span>
+                    <span class="s0">return </span><span class="s3">&quot;successfully deleted&quot;</span><span class="s2">;</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+
+            <span class="s0">return </span><span class="s3">&quot;Message not found&quot;</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s4">// f)</span>
+        <span class="s0">public static void </span><span class="s1">displayReport</span><span class="s2">() {</span>
+
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;MESSAGE REPORT&quot;</span><span class="s2">);</span>
+
+            <span class="s0">for </span><span class="s2">(</span><span class="s1">Message msg </span><span class="s2">: </span><span class="s1">storedMessages</span><span class="s2">) {</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s1">msg</span><span class="s2">);</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;-------------------&quot;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+</pre>
+</body>
+</html>

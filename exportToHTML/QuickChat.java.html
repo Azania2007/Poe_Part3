@@ -1,0 +1,65 @@
+<html>
+<head>
+<title>QuickChat.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+QuickChat.java</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">ArrayList</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Scanner</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">QuickChat </span><span class="s2">{</span>
+
+    <span class="s0">static </span><span class="s1">Login login </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Login</span><span class="s2">();</span>
+    <span class="s0">static </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Message</span><span class="s2">&gt; </span><span class="s1">messages </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+    <span class="s0">static </span><span class="s1">Scanner scanner </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Scanner</span><span class="s2">(</span><span class="s1">System</span><span class="s2">.</span><span class="s1">in</span><span class="s2">);</span>
+
+    <span class="s0">public static void </span><span class="s1">sendMessageFlow</span><span class="s2">() {</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;Enter recipient number (+27...): &quot;</span><span class="s2">);</span>
+        <span class="s1">String recipient </span><span class="s2">= </span><span class="s1">scanner</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">();</span>
+        <span class="s1">Message tmpCell </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Message</span><span class="s2">(</span><span class="s1">recipient</span><span class="s2">, </span><span class="s3">&quot;test&quot;</span><span class="s2">);</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s1">tmpCell</span><span class="s2">.</span><span class="s1">checkRecipientCell</span><span class="s2">());</span>
+        <span class="s1">Message</span><span class="s2">.</span><span class="s1">resetCounter</span><span class="s2">();</span>
+
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">print</span><span class="s2">(</span><span class="s3">&quot;Enter your message (max 250 chars): &quot;</span><span class="s2">);</span>
+        <span class="s1">String messageText </span><span class="s2">= </span><span class="s1">scanner</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">();</span>
+        <span class="s1">Message tmpLen </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Message</span><span class="s2">(</span><span class="s1">recipient</span><span class="s2">, </span><span class="s1">messageText</span><span class="s2">);</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s1">tmpLen</span><span class="s2">.</span><span class="s1">checkMessageLength</span><span class="s2">());</span>
+        <span class="s1">Message</span><span class="s2">.</span><span class="s1">resetCounter</span><span class="s2">();</span>
+
+        <span class="s1">Message msg </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Message</span><span class="s2">(</span><span class="s1">recipient</span><span class="s2">, </span><span class="s1">messageText</span><span class="s2">);</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Message ID: &quot; </span><span class="s2">+ </span><span class="s1">msg</span><span class="s2">.</span><span class="s1">getMessageID</span><span class="s2">());</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Message Hash: &quot; </span><span class="s2">+ </span><span class="s1">msg</span><span class="s2">.</span><span class="s1">getMessageHash</span><span class="s2">());</span>
+
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;1) Send  2) Discard  3) Store&quot;</span><span class="s2">);</span>
+        <span class="s1">String action </span><span class="s2">= </span><span class="s1">scanner</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">().</span><span class="s1">trim</span><span class="s2">();</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">action</span><span class="s2">.</span><span class="s1">equals</span><span class="s2">(</span><span class="s3">&quot;1&quot;</span><span class="s2">)) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s1">msg</span><span class="s2">.</span><span class="s1">sendMessage</span><span class="s2">());</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s1">msg</span><span class="s2">.</span><span class="s1">printMessage</span><span class="s2">());</span>
+        <span class="s2">} </span><span class="s0">else if </span><span class="s2">(</span><span class="s1">action</span><span class="s2">.</span><span class="s1">equals</span><span class="s2">(</span><span class="s3">&quot;2&quot;</span><span class="s2">)) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s1">msg</span><span class="s2">.</span><span class="s1">disregardMessage</span><span class="s2">());</span>
+        <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Message stored successfully&quot;</span><span class="s2">);</span>
+            <span class="s1">MessageStorage</span><span class="s2">.</span><span class="s1">storeAsText</span><span class="s2">(</span><span class="s1">msg</span><span class="s2">);</span>
+        <span class="s2">}</span>
+        <span class="s1">messages</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">msg</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public static void </span><span class="s1">displaySentMessages</span><span class="s2">() {</span>
+        <span class="s1">MessageStorage</span><span class="s2">.</span><span class="s1">printSentMessages</span><span class="s2">(</span><span class="s1">messages</span><span class="s2">);</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

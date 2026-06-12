@@ -1,0 +1,116 @@
+<html>
+<head>
+<title>Main.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #7a7e85;}
+.s1 { color: #bcbec4;}
+.s2 { color: #cf8e6d;}
+.s3 { color: #bcbec4;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Main.java</font>
+</center></td></tr></table>
+<pre><span class="s0">//TIP To &lt;b&gt;Run&lt;/b&gt; code, press &lt;shortcut actionId=&quot;Run&quot;/&gt; or</span>
+<span class="s0">// click the &lt;icon src=&quot;AllIcons.Actions.Execute&quot;/&gt; icon in the gutter.</span>
+<span class="s2">import </span><span class="s1">java</span><span class="s3">.</span><span class="s1">util</span><span class="s3">.</span><span class="s1">Scanner</span><span class="s3">;</span>
+
+<span class="s2">public class </span><span class="s1">Main </span><span class="s3">{</span>
+    <span class="s2">public static void </span><span class="s1">main</span><span class="s3">(</span><span class="s1">String</span><span class="s3">[] </span><span class="s1">args</span><span class="s3">) {</span>
+
+        <span class="s0">// ONE Login object used for everything</span>
+        <span class="s1">Login login </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Login</span><span class="s3">();</span>
+        <span class="s1">Scanner scanner </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Scanner</span><span class="s3">(</span><span class="s1">System</span><span class="s3">.</span><span class="s1">in</span><span class="s3">);</span>
+
+        <span class="s0">// Registration</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;First name: &quot;</span><span class="s3">);</span>
+        <span class="s1">String fn </span><span class="s3">= </span><span class="s1">scanner</span><span class="s3">.</span><span class="s1">nextLine</span><span class="s3">();</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Last name: &quot;</span><span class="s3">);</span>
+        <span class="s1">String ln </span><span class="s3">= </span><span class="s1">scanner</span><span class="s3">.</span><span class="s1">nextLine</span><span class="s3">();</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Username: &quot;</span><span class="s3">);</span>
+        <span class="s1">String un </span><span class="s3">= </span><span class="s1">scanner</span><span class="s3">.</span><span class="s1">nextLine</span><span class="s3">();</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Password: &quot;</span><span class="s3">);</span>
+        <span class="s1">String pw </span><span class="s3">= </span><span class="s1">scanner</span><span class="s3">.</span><span class="s1">nextLine</span><span class="s3">();</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s1">login</span><span class="s3">.</span><span class="s1">registerUser</span><span class="s3">(</span><span class="s1">fn</span><span class="s3">, </span><span class="s1">ln</span><span class="s3">, </span><span class="s1">un</span><span class="s3">, </span><span class="s1">pw</span><span class="s3">));</span>
+
+        <span class="s0">// Login - same login object</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;Please log in now&quot;</span><span class="s3">);</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Enter your Username: &quot;</span><span class="s3">);</span>
+        <span class="s1">String loginUser </span><span class="s3">= </span><span class="s1">scanner</span><span class="s3">.</span><span class="s1">nextLine</span><span class="s3">();</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Enter your Password: &quot;</span><span class="s3">);</span>
+        <span class="s1">String loginPass </span><span class="s3">= </span><span class="s1">scanner</span><span class="s3">.</span><span class="s1">nextLine</span><span class="s3">();</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s1">login</span><span class="s3">.</span><span class="s1">loginUser</span><span class="s3">(</span><span class="s1">loginUser</span><span class="s3">, </span><span class="s1">loginPass</span><span class="s3">));</span>
+
+        <span class="s2">if</span><span class="s3">(</span><span class="s1">login</span><span class="s3">.</span><span class="s1">isLoggedIn</span><span class="s3">()){</span>
+            <span class="s1">QuickChat</span><span class="s3">.</span><span class="s1">sendMessageFlow</span><span class="s3">();</span>
+
+            <span class="s0">// Initialize test data</span>
+            <span class="s1">MessageManager</span><span class="s3">.</span><span class="s1">initializeData</span><span class="s3">();</span>
+
+            <span class="s2">boolean </span><span class="s1">running </span><span class="s3">= </span><span class="s2">true</span><span class="s3">;</span>
+            <span class="s2">while </span><span class="s3">(</span><span class="s1">running</span><span class="s3">) {</span>
+                <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;</span><span class="s2">\n</span><span class="s4">--- Menu ---&quot;</span><span class="s3">);</span>
+                <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;1) Send Messages&quot;</span><span class="s3">);</span>
+                <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;2) Show recently sent messages&quot;</span><span class="s3">);</span>
+                <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;3) Quit&quot;</span><span class="s3">);</span>
+                <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;4) Stored Messages&quot;</span><span class="s3">);</span>
+                <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Choose an option: &quot;</span><span class="s3">);</span>
+
+                <span class="s1">String choice </span><span class="s3">= </span><span class="s1">scanner</span><span class="s3">.</span><span class="s1">nextLine</span><span class="s3">().</span><span class="s1">trim</span><span class="s3">();</span>
+                <span class="s2">switch </span><span class="s3">(</span><span class="s1">choice</span><span class="s3">) {</span>
+                    <span class="s2">case </span><span class="s4">&quot;1&quot; </span><span class="s1">-&gt; QuickChat</span><span class="s3">.</span><span class="s1">sendMessageFlow</span><span class="s3">();</span>
+                    <span class="s2">case </span><span class="s4">&quot;2&quot; </span><span class="s1">-&gt; MessageManager</span><span class="s3">.</span><span class="s1">displayReport</span><span class="s3">();</span>
+                    <span class="s2">case </span><span class="s4">&quot;3&quot; </span><span class="s1">-&gt; </span><span class="s3">{</span>
+                        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;Goodbye!&quot;</span><span class="s3">);</span>
+                        <span class="s1">running </span><span class="s3">= </span><span class="s2">false</span><span class="s3">;</span>
+                    <span class="s3">}</span>
+                    <span class="s2">case </span><span class="s4">&quot;4&quot; </span><span class="s1">-&gt; </span><span class="s3">{</span>
+                        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;</span><span class="s2">\n</span><span class="s4">--- Stored Messages Menu ---&quot;</span><span class="s3">);</span>
+                        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;a) Display senders and recipients&quot;</span><span class="s3">);</span>
+                        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;b) Display longest message&quot;</span><span class="s3">);</span>
+                        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;c) Search by message ID&quot;</span><span class="s3">);</span>
+                        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;d) Search by recipient&quot;</span><span class="s3">);</span>
+                        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;e) Delete message by hash&quot;</span><span class="s3">);</span>
+                        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;f) Display full report&quot;</span><span class="s3">);</span>
+                        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;x)Back to main menu&quot;</span><span class="s3">);</span>
+                        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Choose: &quot;</span><span class="s3">);</span>
+
+                        <span class="s1">String sub </span><span class="s3">= </span><span class="s1">scanner</span><span class="s3">.</span><span class="s1">nextLine</span><span class="s3">().</span><span class="s1">trim</span><span class="s3">();</span>
+                        <span class="s2">switch </span><span class="s3">(</span><span class="s1">sub</span><span class="s3">) {</span>
+                            <span class="s2">case </span><span class="s4">&quot;a&quot; </span><span class="s1">-&gt; MessageManager</span><span class="s3">.</span><span class="s1">displaySendersRecipients</span><span class="s3">();</span>
+                            <span class="s2">case </span><span class="s4">&quot;b&quot; </span><span class="s1">-&gt; MessageManager</span><span class="s3">.</span><span class="s1">displayLongestMessage</span><span class="s3">();</span>
+                            <span class="s2">case </span><span class="s4">&quot;c&quot; </span><span class="s1">-&gt; </span><span class="s3">{</span>
+                                <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Enter Message ID: &quot;</span><span class="s3">);</span>
+                                <span class="s1">String id </span><span class="s3">= </span><span class="s1">scanner</span><span class="s3">.</span><span class="s1">nextLine</span><span class="s3">();</span>
+                                <span class="s1">MessageManager</span><span class="s3">.</span><span class="s1">searchByMessageID</span><span class="s3">(</span><span class="s1">id</span><span class="s3">);</span>
+                            <span class="s3">}</span>
+                            <span class="s2">case </span><span class="s4">&quot;d&quot; </span><span class="s1">-&gt; </span><span class="s3">{</span>
+                                <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Enter recipient number: &quot;</span><span class="s3">);</span>
+                                <span class="s1">String recipient </span><span class="s3">= </span><span class="s1">scanner</span><span class="s3">.</span><span class="s1">nextLine</span><span class="s3">();</span>
+                                <span class="s1">MessageManager</span><span class="s3">.</span><span class="s1">searchByRecipient</span><span class="s3">(</span><span class="s1">recipient</span><span class="s3">);</span>
+                            <span class="s3">}</span>
+                            <span class="s2">case </span><span class="s4">&quot;e&quot; </span><span class="s1">-&gt; </span><span class="s3">{</span>
+                                <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;Enter message hash to delete: &quot;</span><span class="s3">);</span>
+                                <span class="s1">String hash </span><span class="s3">= </span><span class="s1">scanner</span><span class="s3">.</span><span class="s1">nextLine</span><span class="s3">();</span>
+                                <span class="s1">MessageManager</span><span class="s3">.</span><span class="s1">deleteByHash</span><span class="s3">(</span><span class="s1">hash</span><span class="s3">);</span>
+                            <span class="s3">}</span>
+                            <span class="s2">case </span><span class="s4">&quot;f&quot; </span><span class="s1">-&gt; MessageManager</span><span class="s3">.</span><span class="s1">displayReport</span><span class="s3">();</span>
+                            <span class="s2">default </span><span class="s1">-&gt; System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;Invalid option.&quot;</span><span class="s3">);</span>
+                        <span class="s3">}</span>
+                    <span class="s3">}</span>
+                    <span class="s2">default </span><span class="s1">-&gt; System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;Invalid option.&quot;</span><span class="s3">);</span>
+                <span class="s3">}</span>
+            <span class="s3">}</span>
+        <span class="s3">}</span>
+    <span class="s3">}</span>
+        <span class="s3">}</span>
+
+
+</pre>
+</body>
+</html>

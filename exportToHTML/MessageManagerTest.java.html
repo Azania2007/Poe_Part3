@@ -1,0 +1,91 @@
+<html>
+<head>
+<title>MessageManagerTest.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+MessageManagerTest.java</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">junit</span><span class="s2">.</span><span class="s1">Test</span><span class="s2">;</span>
+<span class="s0">import static </span><span class="s1">org</span><span class="s2">.</span><span class="s1">junit</span><span class="s2">.</span><span class="s1">Assert</span><span class="s2">.*;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">ArrayList</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">MessageManagerTest </span><span class="s2">{</span>
+
+    <span class="s1">@Test</span>
+    <span class="s0">public void </span><span class="s1">testSentMessagesArray</span><span class="s2">() {</span>
+        <span class="s1">ArrayList</span><span class="s2">&lt;</span><span class="s1">Message</span><span class="s2">&gt; </span><span class="s1">sentMessages </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s1">sentMessages</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Message</span><span class="s2">(</span><span class="s3">&quot;+27834557896&quot;</span><span class="s2">, </span><span class="s3">&quot;Did you get the cake?&quot;</span><span class="s2">));</span>
+        <span class="s1">sentMessages</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Message</span><span class="s2">(</span><span class="s3">&quot;0838884567&quot;</span><span class="s2">, </span><span class="s3">&quot;It is dinner time!&quot;</span><span class="s2">));</span>
+
+        <span class="s1">assertEquals</span><span class="s2">(</span><span class="s3">&quot;Did you get the cake?&quot;</span><span class="s2">, </span><span class="s1">sentMessages</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s4">0</span><span class="s2">).</span><span class="s1">getMessageText</span><span class="s2">());</span>
+        <span class="s1">assertEquals</span><span class="s2">(</span><span class="s3">&quot;It is dinner time!&quot;</span><span class="s2">, </span><span class="s1">sentMessages</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s4">1</span><span class="s2">).</span><span class="s1">getMessageText</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Test</span>
+    <span class="s0">public void </span><span class="s1">testLongestMessage</span><span class="s2">() {</span>
+        <span class="s1">ArrayList</span><span class="s2">&lt;</span><span class="s1">Message</span><span class="s2">&gt; </span><span class="s1">messages </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s1">messages</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Message</span><span class="s2">(</span><span class="s3">&quot;+27834557896&quot;</span><span class="s2">, </span><span class="s3">&quot;Did you get the cake?&quot;</span><span class="s2">));</span>
+        <span class="s1">messages</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Message</span><span class="s2">(</span><span class="s3">&quot;+27838884567&quot;</span><span class="s2">, </span><span class="s3">&quot;Where are you? You are late! I have asked you to be on time.&quot;</span><span class="s2">));</span>
+        <span class="s1">messages</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Message</span><span class="s2">(</span><span class="s3">&quot;+27834484567&quot;</span><span class="s2">, </span><span class="s3">&quot;Yohoooo, I am at your gate.&quot;</span><span class="s2">));</span>
+
+        <span class="s1">String longest </span><span class="s2">= </span><span class="s3">&quot;&quot;</span><span class="s2">;</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s1">Message m </span><span class="s2">: </span><span class="s1">messages</span><span class="s2">) {</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">m</span><span class="s2">.</span><span class="s1">getMessageText</span><span class="s2">().</span><span class="s1">length</span><span class="s2">() &gt; </span><span class="s1">longest</span><span class="s2">.</span><span class="s1">length</span><span class="s2">()) {</span>
+                <span class="s1">longest </span><span class="s2">= </span><span class="s1">m</span><span class="s2">.</span><span class="s1">getMessageText</span><span class="s2">();</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s1">assertEquals</span><span class="s2">(</span><span class="s3">&quot;Where are you? You are late! I have asked you to be on time.&quot;</span><span class="s2">, </span><span class="s1">longest</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Test</span>
+    <span class="s0">public void </span><span class="s1">testSearchMessageID</span><span class="s2">() {</span>
+        <span class="s1">ArrayList</span><span class="s2">&lt;</span><span class="s1">Message</span><span class="s2">&gt; </span><span class="s1">messages </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s1">messages</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Message</span><span class="s2">(</span><span class="s3">&quot;0838884567&quot;</span><span class="s2">, </span><span class="s3">&quot;It is dinner time!&quot;</span><span class="s2">));</span>
+
+        <span class="s1">String found </span><span class="s2">= </span><span class="s3">&quot;&quot;</span><span class="s2">;</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s1">Message m </span><span class="s2">: </span><span class="s1">messages</span><span class="s2">) {</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">m</span><span class="s2">.</span><span class="s1">getRecipientNumber</span><span class="s2">().</span><span class="s1">equals</span><span class="s2">(</span><span class="s3">&quot;0838884567&quot;</span><span class="s2">)) {</span>
+                <span class="s1">found </span><span class="s2">= </span><span class="s1">m</span><span class="s2">.</span><span class="s1">getMessageText</span><span class="s2">();</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s1">assertEquals</span><span class="s2">(</span><span class="s3">&quot;It is dinner time!&quot;</span><span class="s2">, </span><span class="s1">found</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Test</span>
+    <span class="s0">public void </span><span class="s1">testSearchRecipient</span><span class="s2">() {</span>
+        <span class="s1">ArrayList</span><span class="s2">&lt;</span><span class="s1">Message</span><span class="s2">&gt; </span><span class="s1">messages </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s1">messages</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Message</span><span class="s2">(</span><span class="s3">&quot;+27838884567&quot;</span><span class="s2">, </span><span class="s3">&quot;Where are you? You are late! I have asked you to be on time.&quot;</span><span class="s2">));</span>
+        <span class="s1">messages</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Message</span><span class="s2">(</span><span class="s3">&quot;+27838884567&quot;</span><span class="s2">, </span><span class="s3">&quot;Ok, I am leaving without you.&quot;</span><span class="s2">));</span>
+
+        <span class="s0">int </span><span class="s1">count </span><span class="s2">= </span><span class="s4">0</span><span class="s2">;</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s1">Message m </span><span class="s2">: </span><span class="s1">messages</span><span class="s2">) {</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">m</span><span class="s2">.</span><span class="s1">getRecipientNumber</span><span class="s2">().</span><span class="s1">equals</span><span class="s2">(</span><span class="s3">&quot;+27838884567&quot;</span><span class="s2">)) </span><span class="s1">count</span><span class="s2">++;</span>
+        <span class="s2">}</span>
+        <span class="s1">assertEquals</span><span class="s2">(</span><span class="s4">2</span><span class="s2">, </span><span class="s1">count</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Test</span>
+    <span class="s0">public void </span><span class="s1">testDeleteMessage</span><span class="s2">() {</span>
+        <span class="s1">ArrayList</span><span class="s2">&lt;</span><span class="s1">Message</span><span class="s2">&gt; </span><span class="s1">messages </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s1">Message</span><span class="s2">.</span><span class="s1">resetCounter</span><span class="s2">();</span>
+        <span class="s1">messages</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Message</span><span class="s2">(</span><span class="s3">&quot;+27838884567&quot;</span><span class="s2">, </span><span class="s3">&quot;Where are you? You are late! I have asked you to be on time.&quot;</span><span class="s2">));</span>
+
+        <span class="s1">String hashToDelete </span><span class="s2">= </span><span class="s1">messages</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s4">0</span><span class="s2">).</span><span class="s1">getMessageHash</span><span class="s2">();</span>
+        <span class="s1">messages</span><span class="s2">.</span><span class="s1">removeIf</span><span class="s2">(</span><span class="s1">m -&gt; m</span><span class="s2">.</span><span class="s1">getMessageHash</span><span class="s2">().</span><span class="s1">equals</span><span class="s2">(</span><span class="s1">hashToDelete</span><span class="s2">));</span>
+
+        <span class="s1">assertEquals</span><span class="s2">(</span><span class="s4">0</span><span class="s2">, </span><span class="s1">messages</span><span class="s2">.</span><span class="s1">size</span><span class="s2">());</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<html>
+<head>
+<title>Message.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #bcbec4;}
+.s1 { color: #cf8e6d;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Message.java</font>
+</center></td></tr></table>
+<pre>
+<span class="s1">public class </span><span class="s0">Message </span><span class="s2">{</span>
+
+    <span class="s1">private static int </span><span class="s0">messageCounter </span><span class="s2">= </span><span class="s3">0</span><span class="s2">;</span>
+    <span class="s1">private final int </span><span class="s0">messageNumber</span><span class="s2">;</span>
+    <span class="s1">private final </span><span class="s0">String messageID</span><span class="s2">;</span>
+    <span class="s1">private final </span><span class="s0">String recipientNumber</span><span class="s2">;</span>
+    <span class="s1">private final </span><span class="s0">String messageText</span><span class="s2">;</span>
+    <span class="s1">private final </span><span class="s0">String messageHash</span><span class="s2">;</span>
+    <span class="s1">private </span><span class="s0">String status</span><span class="s2">;</span>
+
+        <span class="s1">public </span><span class="s0">Message</span><span class="s2">(</span><span class="s0">String recipientNumber</span><span class="s2">,</span><span class="s0">String messageText</span><span class="s2">) {</span>
+
+            <span class="s1">this</span><span class="s2">.</span><span class="s0">messageNumber </span><span class="s2">= </span><span class="s0">messageCounter</span><span class="s2">;</span>
+            <span class="s1">this</span><span class="s2">.</span><span class="s0">recipientNumber </span><span class="s2">= </span><span class="s0">recipientNumber</span><span class="s2">;</span>
+            <span class="s1">this</span><span class="s2">.</span><span class="s0">messageText </span><span class="s2">= </span><span class="s0">messageText</span><span class="s2">;</span>
+            <span class="s1">this</span><span class="s2">.</span><span class="s0">messageID </span><span class="s2">= </span><span class="s0">String</span><span class="s2">.</span><span class="s0">valueOf</span><span class="s2">((</span><span class="s1">long</span><span class="s2">)(</span><span class="s0">Math</span><span class="s2">.</span><span class="s0">random</span><span class="s2">() * </span><span class="s3">9000000000L</span><span class="s2">) + </span><span class="s3">1000000000L</span><span class="s2">);</span>
+            <span class="s1">this</span><span class="s2">.</span><span class="s0">messageHash </span><span class="s2">= </span><span class="s0">createMessageHash</span><span class="s2">();</span>
+            <span class="s1">this</span><span class="s2">.</span><span class="s0">status </span><span class="s2">= </span><span class="s4">&quot;Pending&quot;</span><span class="s2">;</span>
+            <span class="s0">messageCounter</span><span class="s2">++;</span>
+        <span class="s2">}</span>
+
+        <span class="s1">public </span><span class="s0">String checkMessageLength</span><span class="s2">() {</span>
+            <span class="s1">if </span><span class="s2">(</span><span class="s0">messageText</span><span class="s2">.</span><span class="s0">length</span><span class="s2">() &lt;= </span><span class="s3">250</span><span class="s2">) </span><span class="s1">return </span><span class="s4">&quot;Message ready to send.&quot;</span><span class="s2">;</span>
+            <span class="s1">int </span><span class="s0">excess </span><span class="s2">= </span><span class="s0">messageText</span><span class="s2">.</span><span class="s0">length</span><span class="s2">() - </span><span class="s3">250</span><span class="s2">;</span>
+            <span class="s1">return </span><span class="s4">&quot;Message exceeds 250 characters by &quot; </span><span class="s2">+ </span><span class="s0">excess </span><span class="s2">+ </span><span class="s4">&quot; [enter number here]; please reduce the size.&quot;</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s1">public </span><span class="s0">String checkRecipientCell</span><span class="s2">() {</span>
+            <span class="s1">if </span><span class="s2">(</span><span class="s0">recipientNumber </span><span class="s2">!= </span><span class="s1">null </span><span class="s2">&amp;&amp; </span><span class="s0">recipientNumber</span><span class="s2">.</span><span class="s0">startsWith</span><span class="s2">(</span><span class="s4">&quot;+&quot;</span><span class="s2">) &amp;&amp; </span><span class="s0">recipientNumber</span><span class="s2">.</span><span class="s0">substring</span><span class="s2">(</span><span class="s3">1</span><span class="s2">).</span><span class="s0">matches</span><span class="s2">(</span><span class="s4">&quot;</span><span class="s1">\\</span><span class="s4">d+&quot;</span><span class="s2">))</span>
+                <span class="s1">return </span><span class="s4">&quot;Cell phone number successfully captured.&quot;</span><span class="s2">;</span>
+            <span class="s1">return </span><span class="s4">&quot;Cell phone number is incorrectly formatted or does not contain an international code. Please correct the number and try again.&quot;</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s1">public </span><span class="s0">String createMessageHash</span><span class="s2">() {</span>
+            <span class="s0">String idPrefix </span><span class="s2">= </span><span class="s0">messageID</span><span class="s2">.</span><span class="s0">substring</span><span class="s2">(</span><span class="s3">0</span><span class="s2">, </span><span class="s3">2</span><span class="s2">);</span>
+            <span class="s0">String</span><span class="s2">[] </span><span class="s0">words </span><span class="s2">= </span><span class="s0">messageText</span><span class="s2">.</span><span class="s0">trim</span><span class="s2">().</span><span class="s0">split</span><span class="s2">(</span><span class="s4">&quot;</span><span class="s1">\\</span><span class="s4">s+&quot;</span><span class="s2">);</span>
+            <span class="s0">String first </span><span class="s2">= </span><span class="s0">words</span><span class="s2">[</span><span class="s3">0</span><span class="s2">];</span>
+            <span class="s0">String last </span><span class="s2">= </span><span class="s0">words</span><span class="s2">[</span><span class="s0">words</span><span class="s2">.</span><span class="s0">length </span><span class="s2">- </span><span class="s3">1</span><span class="s2">].</span><span class="s0">replaceAll</span><span class="s2">(</span><span class="s4">&quot;[^a-zA-Z0-9]$&quot;</span><span class="s2">, </span><span class="s4">&quot;&quot;</span><span class="s2">);</span>
+            <span class="s1">return </span><span class="s2">(</span><span class="s0">idPrefix </span><span class="s2">+ </span><span class="s4">&quot;:&quot; </span><span class="s2">+ </span><span class="s0">messageNumber </span><span class="s2">+ </span><span class="s4">&quot;:&quot; </span><span class="s2">+ (</span><span class="s0">first </span><span class="s2">+ </span><span class="s0">last</span><span class="s2">)).</span><span class="s0">toUpperCase</span><span class="s2">();</span>
+        <span class="s2">}</span>
+
+        <span class="s1">public </span><span class="s0">String sendMessage</span><span class="s2">()      { </span><span class="s0">status </span><span class="s2">= </span><span class="s4">&quot;Sent&quot;</span><span class="s2">;        </span><span class="s1">return </span><span class="s4">&quot;Message successfully sent.&quot;</span><span class="s2">; }</span>
+        <span class="s1">public </span><span class="s0">String disregardMessage</span><span class="s2">() { </span><span class="s0">status </span><span class="s2">= </span><span class="s4">&quot;Disregarded&quot;</span><span class="s2">; </span><span class="s1">return </span><span class="s4">&quot;Press 0 to delete the message.&quot;</span><span class="s2">; }</span>
+        <span class="s1">public </span><span class="s0">String storeMessage</span><span class="s2">()     { </span><span class="s0">status </span><span class="s2">= </span><span class="s4">&quot;Stored&quot;</span><span class="s2">;      </span><span class="s1">return </span><span class="s4">&quot;Message successfully stored.&quot;</span><span class="s2">; }</span>
+
+        <span class="s1">public </span><span class="s0">String printMessage</span><span class="s2">() {</span>
+            <span class="s1">return </span><span class="s4">&quot;Message ID: &quot; </span><span class="s2">+ </span><span class="s0">messageID </span><span class="s2">+ </span><span class="s4">&quot;</span><span class="s1">\n</span><span class="s4">Message Hash: &quot; </span><span class="s2">+ </span><span class="s0">messageHash </span><span class="s2">+ </span><span class="s4">&quot;</span><span class="s1">\n</span><span class="s4">Recipient: &quot; </span><span class="s2">+ </span><span class="s0">recipientNumber </span><span class="s2">+ </span><span class="s4">&quot;</span><span class="s1">\n</span><span class="s4">Message: &quot; </span><span class="s2">+ </span><span class="s0">messageText</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s1">public static void </span><span class="s0">resetCounter</span><span class="s2">() { </span><span class="s0">messageCounter </span><span class="s2">= </span><span class="s3">0</span><span class="s2">; }</span>
+        <span class="s1">public static int </span><span class="s0">getMessageCounter</span><span class="s2">() { </span><span class="s1">return </span><span class="s0">messageCounter</span><span class="s2">; }</span>
+        <span class="s1">public </span><span class="s0">String getMessageID</span><span class="s2">()       { </span><span class="s1">return </span><span class="s0">messageID</span><span class="s2">; }</span>
+        <span class="s1">public </span><span class="s0">String getMessageHash</span><span class="s2">()     { </span><span class="s1">return </span><span class="s0">messageHash</span><span class="s2">; }</span>
+        <span class="s1">public </span><span class="s0">String getRecipientNumber</span><span class="s2">() { </span><span class="s1">return </span><span class="s0">recipientNumber</span><span class="s2">; }</span>
+        <span class="s1">public </span><span class="s0">String getMessageText</span><span class="s2">()     { </span><span class="s1">return </span><span class="s0">messageText</span><span class="s2">; }</span>
+        <span class="s1">public </span><span class="s0">String getStatus</span><span class="s2">()          { </span><span class="s1">return </span><span class="s0">status</span><span class="s2">; }</span>
+    <span class="s1">public </span><span class="s0">String toString</span><span class="s2">(){</span>
+        <span class="s1">return </span><span class="s0">printMessage</span><span class="s2">();</span>
+    <span class="s2">}</span>
+    <span class="s2">}</span>
+
+</pre>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<html>
+<head>
+<title>MessageStorage.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+MessageStorage.java</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+<span class="s0">public class </span><span class="s1">MessageStorage </span><span class="s2">{</span>
+    <span class="s0">public static void </span><span class="s1">printSentMessages</span><span class="s2">(</span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Message</span><span class="s2">&gt; </span><span class="s1">messages</span><span class="s2">) {</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;MESSAGE REPORT&quot;</span><span class="s2">);</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s1">Message m </span><span class="s2">: </span><span class="s1">messages</span><span class="s2">) {</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s3">&quot;Sent&quot;</span><span class="s2">.</span><span class="s1">equals</span><span class="s2">(</span><span class="s1">m</span><span class="s2">.</span><span class="s1">getStatus</span><span class="s2">())) {</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;----------------------------&quot;</span><span class="s2">);</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Message ID: &quot; </span><span class="s2">+ </span><span class="s1">m</span><span class="s2">.</span><span class="s1">getMessageID</span><span class="s2">());</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Message Hash: &quot; </span><span class="s2">+ </span><span class="s1">m</span><span class="s2">.</span><span class="s1">getMessageHash</span><span class="s2">());</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Recipient: &quot; </span><span class="s2">+ </span><span class="s1">m</span><span class="s2">.</span><span class="s1">getRecipientNumber</span><span class="s2">());</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Message: &quot; </span><span class="s2">+ </span><span class="s1">m</span><span class="s2">.</span><span class="s1">getMessageText</span><span class="s2">());</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public static void </span><span class="s1">storeAsText</span><span class="s2">(</span><span class="s1">Message msg</span><span class="s2">) {</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Message stored:&quot; </span><span class="s2">+ </span><span class="s1">msg</span><span class="s2">.</span><span class="s1">getMessageID</span><span class="s2">());</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+</pre>
+</body>
+</html>

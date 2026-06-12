@@ -1,0 +1,87 @@
+<html>
+<head>
+<title>Login.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Login.java</font>
+</center></td></tr></table>
+<pre><span class="s0">public class </span><span class="s1">Login </span><span class="s2">{</span>
+
+    <span class="s0">private </span><span class="s1">String Username</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String Password</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String FirstName</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String LastName</span><span class="s2">;</span>
+    <span class="s0">private boolean </span><span class="s1">loggedIn</span><span class="s2">=</span><span class="s0">false</span><span class="s2">;</span>
+
+    <span class="s3">//Registration</span>
+
+    <span class="s0">public </span><span class="s1">String registerUser</span><span class="s2">(</span><span class="s1">String FirstName</span><span class="s2">,</span><span class="s1">String LastName</span><span class="s2">,</span><span class="s1">String Username</span><span class="s2">,</span><span class="s1">String Password</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">FirstName </span><span class="s2">= </span><span class="s1">FirstName</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">LastName </span><span class="s2">= </span><span class="s1">LastName</span><span class="s2">;</span>
+
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">checkUsername</span><span class="s2">(</span><span class="s1">Username</span><span class="s2">)) {</span>
+            <span class="s0">return </span><span class="s4">&quot;Username is not correctly formatted,please ensure that the password&quot; </span><span class="s2">+ </span><span class="s4">&quot;contains an underscore and is no more than five characters before the&quot; </span><span class="s2">+ </span><span class="s4">&quot;Underscore.&quot;</span><span class="s2">;</span>
+        <span class="s2">}</span>
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">checkPasswordComplexity</span><span class="s2">(</span><span class="s1">Password</span><span class="s2">)) {</span>
+            <span class="s0">return </span><span class="s4">&quot;Password is not correctly formatted,please ensure that the password&quot; </span><span class="s2">+ </span><span class="s4">&quot;contains at least 8 characters,a a capital letter,a number, and a&quot; </span><span class="s2">+ </span><span class="s4">&quot;special character.&quot;</span><span class="s2">;</span>
+        <span class="s2">}</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">Username </span><span class="s2">= </span><span class="s1">Username</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">Password </span><span class="s2">= </span><span class="s1">Password</span><span class="s2">;</span>
+        <span class="s0">return </span><span class="s4">&quot;Username and password successfully captured.&quot;</span><span class="s2">;</span>
+    <span class="s2">}</span>
+    <span class="s3">//Username must contain &quot;_&quot; and the part before it must be &lt;=5 characters.</span>
+    <span class="s0">public boolean </span><span class="s1">checkUsername</span><span class="s2">(</span><span class="s1">String Username</span><span class="s2">) {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">Username </span><span class="s2">==</span><span class="s0">null </span><span class="s2">|| !</span><span class="s1">Username</span><span class="s2">.</span><span class="s1">contains</span><span class="s2">(</span><span class="s4">&quot;_&quot;</span><span class="s2">)) </span><span class="s0">return false</span><span class="s2">;</span>
+        <span class="s0">int </span><span class="s1">underscoreIdx </span><span class="s2">= </span><span class="s1">Username</span><span class="s2">.</span><span class="s1">indexOf</span><span class="s2">(</span><span class="s4">&quot;_&quot;</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">underscoreIdx </span><span class="s2">&lt;= </span><span class="s5">5</span><span class="s2">;</span>
+    <span class="s2">}</span>
+    <span class="s3">//password must have at least 8 chars,has uppercase,has digits, has special character.</span>
+    <span class="s0">public boolean </span><span class="s1">checkPasswordComplexity</span><span class="s2">(</span><span class="s1">String Password</span><span class="s2">) {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">Password </span><span class="s2">== </span><span class="s0">null </span><span class="s2">|| </span><span class="s1">Password</span><span class="s2">.</span><span class="s1">length</span><span class="s2">() &lt; </span><span class="s5">8</span><span class="s2">) </span><span class="s0">return false</span><span class="s2">;</span>
+        <span class="s0">boolean </span><span class="s1">hasUpper </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+        <span class="s0">boolean </span><span class="s1">hasDigit </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+        <span class="s0">boolean </span><span class="s1">hasSpecial </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">char </span><span class="s1">c </span><span class="s2">: </span><span class="s1">Password</span><span class="s2">.</span><span class="s1">toCharArray</span><span class="s2">()) {</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">Character</span><span class="s2">.</span><span class="s1">isUpperCase</span><span class="s2">(</span><span class="s1">c</span><span class="s2">)) </span><span class="s1">hasUpper</span><span class="s2">=</span><span class="s0">true</span><span class="s2">;</span>
+            <span class="s0">else if </span><span class="s2">(</span><span class="s1">Character</span><span class="s2">.</span><span class="s1">isDigit</span><span class="s2">(</span><span class="s1">c</span><span class="s2">)) </span><span class="s1">hasDigit</span><span class="s2">=</span><span class="s0">true</span><span class="s2">;</span>
+            <span class="s0">else if </span><span class="s2">(!</span><span class="s1">Character</span><span class="s2">.</span><span class="s1">isLetterOrDigit</span><span class="s2">(</span><span class="s1">c</span><span class="s2">)) </span><span class="s1">hasSpecial</span><span class="s2">=</span><span class="s0">true </span><span class="s2">;</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">hasUpper </span><span class="s2">&amp;&amp; </span><span class="s1">hasDigit </span><span class="s2">&amp;&amp; </span><span class="s1">hasSpecial</span><span class="s2">;</span>
+    <span class="s2">}</span>
+    <span class="s3">//Attempts login. Returns a welcome string or failure message.</span>
+    <span class="s0">public </span><span class="s1">String loginUser</span><span class="s2">(</span><span class="s1">String Username</span><span class="s2">,</span><span class="s1">String Password</span><span class="s2">) {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s0">this</span><span class="s2">.</span><span class="s1">Username </span><span class="s2">== </span><span class="s0">null</span><span class="s2">) {</span>
+            <span class="s0">return </span><span class="s4">&quot;No registered user found.Please register first.&quot;</span><span class="s2">;</span>
+        <span class="s2">}</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s0">this</span><span class="s2">.</span><span class="s1">Username</span><span class="s2">.</span><span class="s1">equals</span><span class="s2">(</span><span class="s1">Username</span><span class="s2">) &amp;&amp; </span><span class="s0">this</span><span class="s2">.</span><span class="s1">Password</span><span class="s2">.</span><span class="s1">equals</span><span class="s2">(</span><span class="s1">Password</span><span class="s2">)) {</span>
+            <span class="s1">loggedIn </span><span class="s2">= </span><span class="s0">true</span><span class="s2">;</span>
+            <span class="s0">return </span><span class="s4">&quot;Welcome back&quot;</span><span class="s2">+</span><span class="s4">&quot; &quot; </span><span class="s2">+ </span><span class="s1">FirstName </span><span class="s2">+ </span><span class="s4">&quot; &quot; </span><span class="s2">+ </span><span class="s1">LastName </span><span class="s2">+ </span><span class="s4">&quot;!It is great to see you again.&quot;</span><span class="s2">;</span>
+        <span class="s2">}</span>
+        <span class="s1">loggedIn </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+        <span class="s0">return </span><span class="s4">&quot;Username or password incorrect,please try again.&quot;</span><span class="s2">;</span>
+    <span class="s2">}</span>
+    <span class="s3">//Returns true if a user is currently logged in</span>
+
+
+    <span class="s0">public boolean </span><span class="s1">isLoggedIn</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">loggedIn</span><span class="s2">;</span>
+    <span class="s2">}</span>
+  <span class="s0">public </span><span class="s1">String getFirstName</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">FirstName</span><span class="s2">; }</span>
+  <span class="s0">public </span><span class="s1">String getLastName</span><span class="s2">()  {  </span><span class="s0">return </span><span class="s1">LastName</span><span class="s2">; }</span>
+  <span class="s0">public </span><span class="s1">String getUsername</span><span class="s2">()  {  </span><span class="s0">return </span><span class="s1">Username</span><span class="s2">; }</span>
+    <span class="s2">}</span>
+</pre>
+</body>
+</html>
